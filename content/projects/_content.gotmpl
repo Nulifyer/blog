@@ -109,6 +109,10 @@
   {{- $readme = replaceRE (printf `(?im)^[ \t]*#[ \t]+%s[ \t]*$` (.name | replaceRE `([.\\+*?()|\[\]{}^$])` `\$1`)) "" $readme 1 -}}
   {{- /* Raw HTML <img src="relative"> bypasses render hooks, so point it at the repo here. */ -}}
   {{- $readme = replaceRE `(<img[^>]*?\ssrc=")(?:\./|/)?([^":#]+")` (printf "${1}%s${2}" $raw) $readme -}}
+  {{- /* Raw HTML <a href="relative"> bypasses them too. Links to images point at the file itself (the
+         site opens them in its image viewer); anything else opens on GitHub, which renders files and folders. */ -}}
+  {{- $readme = replaceRE `(?i)(<a\s(?:[^>]*?\s)?href=")(?:\./|/)?([^":#?/][^":#?]*\.(?:png|jpe?g|gif|webp|avif|svg)")` (printf "${1}%s${2}" $raw) $readme -}}
+  {{- $readme = replaceRE `(?i)(<a\s(?:[^>]*?\s)?href=")(?:\./|/)?([^":#/][^":]*")` (printf "${1}%s/blob/%s/${2}" .html_url .default_branch) $readme -}}
   {{- if not $readme -}}
     {{- $readme = printf "This repository has no README yet. [Browse it on GitHub](%s)." .html_url -}}
   {{- end -}}

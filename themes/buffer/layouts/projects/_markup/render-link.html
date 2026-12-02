@@ -1,7 +1,14 @@
+{{- /* README links: resolve repo-relative paths. Images point at the file itself (the site opens them in its
+       image viewer); anything else opens on GitHub, which renders files and folders. */ -}}
 {{- $dest := .Destination -}}
 {{- $u := urls.Parse $dest -}}
 {{- if and .Page.Params.repo_url (not $u.IsAbs) (not (hasPrefix $dest "#")) $u.Path -}}
-  {{- $dest = printf "%s/blob/%s/%s" .Page.Params.repo_url .Page.Params.default_branch (strings.TrimLeft "./" $dest) -}}
+  {{- $path := strings.TrimLeft "./" $dest -}}
+  {{- if findRE `(?i)\.(png|jpe?g|gif|webp|avif|svg)$` $u.Path -}}
+    {{- $dest = printf "https://raw.githubusercontent.com/%s/%s/%s" .Page.Params.full_name .Page.Params.default_branch $path -}}
+  {{- else -}}
+    {{- $dest = printf "%s/blob/%s/%s" .Page.Params.repo_url .Page.Params.default_branch $path -}}
+  {{- end -}}
 {{- end -}}
 <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
 {{- /**/ -}}
