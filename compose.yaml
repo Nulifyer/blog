@@ -1,0 +1,36 @@
+# Local preview with live reload: `podman compose up -d` (or docker compose), then open
+# http://localhost:5000. Saving a post, template or style reloads the page; drafts and
+# future-dated posts are shown. Stop with `podman compose down`.
+#
+# The repo is mounted read-only; Hugo's cache (including the GitHub data the Projects pages
+# fetch) lives in a named volume, so restarts don't refetch everything.
+# Production uses deploy/compose.yaml instead.
+
+name: blog-dev
+
+services:
+  hugo:
+    image: ghcr.io/gohugoio/hugo:v0.170.1   # keep in step with deploy/compose.yaml
+    command:
+      - server
+      - --source=/src
+      - --bind=0.0.0.0
+      - --port=5000
+      - --baseURL=http://localhost:5000/
+      - --buildDrafts
+      - --buildFuture
+      - --noBuildLock
+      - --renderToMemory   # the repo is read-only; this Hugo serves from disk by default
+      - --disableFastRender   # full rebuilds, so list pages and search stay in step
+    environment:
+      HUGO_CACHEDIR: /project/cache
+      HUGO_RESOURCEDIR: /project/resources
+      HUGO_GITHUB_TOKEN: ${HUGO_GITHUB_TOKEN:-}   # optional, raises GitHub's API limit
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - .:/src:ro,z
+      - cache:/project   # the image's /project is owned by its non-root hugo user
+
+volumes:
+  cache:
