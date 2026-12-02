@@ -1,7 +1,14 @@
 {{- define "main" }}
 <section class="nf">
-<p class="crumbs">~/404</p>
-<h1>Page not found</h1>
-<p>That page doesn't exist, or it moved. Try the search box, or start from <a href="{{ "" | relURL }}">home</a>, <a href="{{ "posts/" | relURL }}">posts</a> or <a href="{{ "projects/" | relURL }}">projects</a>.</p>
+<p><span class="nf-ps" aria-hidden="true">$ </span>curl -f <span data-url>{{ (urls.Parse site.BaseURL).Host }}</span></p>
+<h1>curl: (22) The requested URL returned error: 404</h1>
+<p><span class="nf-ps" aria-hidden="true">$ </span><a href="{{ "" | relURL }}">cd ~<span class="vh"> (home)</span></a><span class="nf-cur" aria-hidden="true"></span></p>
 </section>
+<script>
+(function () {
+  var el = document.querySelector('.nf [data-url]'), u = location.host + location.pathname;
+  try { u = decodeURIComponent(u); } catch (e) {}
+  if (el) el.textContent = u.length > 112 ? u.slice(0, 111) + '…' : u;
+})();
+</script>
 {{- end }}
