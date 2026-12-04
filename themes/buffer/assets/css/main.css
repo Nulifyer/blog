@@ -248,6 +248,12 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose li + li { margin-top: .4em; }
 .prose li > ul, .prose li > ol { margin-top: .4em; }
+/* Point lists: an item written as a bold lead paragraph, a blank line, then detail. The lead reads as the
+   item and the detail sits under it, smaller and muted. Items get more room so each point stands alone. */
+.prose li > p { margin: 0; }
+.prose li > p + p { margin-top: .4em; }
+.prose li > p:first-child:has(> strong:first-child) ~ p { margin-top: .1em; font-size: .9em; line-height: 1.6; color: var(--muted); }
+.prose li:has(> p:first-child > strong:first-child) + li { margin-top: .9em; }
 .prose li::marker { font-family: var(--mono); font-size: .85em; color: var(--muted); }
 .prose a { color: var(--link); text-underline-offset: 3px; }
 .prose strong { color: var(--text); }
@@ -274,9 +280,9 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 
 /* code blocks: editor pane with a file tab, copy button and line numbers */
 .code { margin-block: var(--s5) !important; border: 1px solid var(--pane-border); border-radius: var(--r); overflow: hidden; }
-.code-hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 36px; padding: 0 4px 0 var(--s3); background: var(--raised-2); border-bottom: 1px solid var(--pane-border); font: 12px var(--mono); color: var(--muted); }
-.code-hd > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.code-hd .ic { width: 13px; height: 13px; flex: none; }
+.code-hd, .fig-hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 36px; padding: 0 4px 0 var(--s3); background: var(--raised-2); border-bottom: 1px solid var(--pane-border); font: 12px var(--mono); color: var(--muted); }
+.code-hd > span, .fig-hd > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.code-hd .ic, .fig-hd .ic { width: 13px; height: 13px; flex: none; }
 .copy { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; font: 12px var(--mono); color: var(--text); background: none; border: 1px solid transparent; border-radius: 3px; cursor: pointer; }
 .copy:hover { border-color: var(--pane-border); background: var(--bg); }
 .code .highlight, .code pre { margin: 0; }
@@ -295,6 +301,77 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 .prose a[data-lb] img, .prose img[data-lb] { cursor: zoom-in; transition: outline-color .15s; outline: 2px solid transparent; outline-offset: 2px; }
 .prose a[data-lb]:is(:hover, :focus-visible) img, .prose img[data-lb]:is(:hover, :focus-visible) { outline-color: var(--accent); }
 .prose a[data-lb]:focus-visible { outline: none; }
+
+/* ---------- figures: every diagram shortcode renders through _partials/fig.html ----------
+   One frame (a pane like code blocks), one node look, three text sizes (14 text, 12 small, 11 caps label),
+   spacing on the --s scale. Tones colour nodes; the same tone means the same thing within a post. */
+.tone-aqua { --tone: var(--aqua); } .tone-blue { --tone: var(--blue); } .tone-green { --tone: var(--green); }
+.tone-purple { --tone: var(--purple); } .tone-yellow { --tone: var(--yellow); } .tone-red { --tone: var(--red); }
+.tone-muted { --tone: var(--muted); }
+.prose .fig { margin-block: var(--s5); border: 1px solid var(--pane-border); border-radius: var(--r); overflow: hidden; background: var(--bg); }
+.fig-bd { container-type: inline-size; padding: var(--s4); font: 14px/1.4 var(--mono); color: var(--text); }
+.fig figcaption { padding: var(--s2) var(--s4); border-top: 1px solid var(--pane-border); background: var(--surface); font: 12px/1.5 var(--mono); color: var(--muted); }
+.fig-bd :is(.seg, .stack li) { background: color-mix(in srgb, var(--tone, var(--muted)) 14%, var(--bg)); border: 1px solid var(--tone, var(--muted)); border-radius: var(--r); }
+
+/* ctx: proportional bars on one shared column scale, so equal weights line up across rows.
+   Row labels sit above their bar, so every bar gets the figure's full width at any screen size. */
+.ctx { display: grid; gap: var(--s1); }
+.ctx-k { font-size: 12px; color: var(--muted); }
+.ctx-bar { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
+.ctx-bar:not(:nth-last-child(2)) { margin-bottom: var(--s2); }
+.ctx-leg { display: none; }
+.fig-bd .seg { display: block; min-width: 0; height: 32px; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; line-height: 30px; }
+.fig-bd .seg.tone-free { background: none; border-style: dashed; border-color: var(--pane-border); color: var(--muted); }
+/* Too narrow for labels inside short segments: blank the bars and list the labels underneath, in order. */
+@container (max-width: 480px) {
+  .fig-bd .seg, .fig-bd .seg.tone-free { color: transparent; }
+  .ctx-leg { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-bottom: var(--s2); font-size: 12px; color: var(--muted); }
+  .ctx-leg:last-child { margin-bottom: 0; }
+  .ctx-leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .ctx-leg span::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--tone, var(--muted)) 14%, var(--bg)); border: 1px solid var(--tone, var(--muted)); }
+  .ctx-leg .tone-free::before { background: none; border-style: dashed; border-color: var(--pane-border); }
+  .ctx-bar:not(:nth-last-child(2)) { margin-bottom: 0; }
+}
+
+/* stack: boxes joined by a connector that sits on the text column */
+.fig .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+.fig .stack li { position: relative; display: grid; gap: 2px; margin: 0; padding: var(--s3) var(--s4); line-height: 1.4; }
+.fig .stack li + li::before { content: ""; position: absolute; left: var(--s4); top: calc(-1 * var(--s5) - 1px); height: var(--s5); border-left: 2px solid var(--pane-border); }
+.stack strong { font-weight: 700; }
+/* stack layout="grid": peers as cards, --cols per row, no connectors. In two columns a last odd card spans the row. */
+.fig .stack.grid { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--s3); }
+.fig .stack.grid li { align-content: start; }
+.fig .stack.grid li + li::before { content: none; }
+.fig .stack.grid[style*="--cols: 2"] li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Narrow figure: a two-column grid becomes one column. A wider grid keeps two smaller columns, so a long set
+   of short cards doesn't turn into a tall strip. */
+@container (max-width: 480px) {
+  .fig .stack.grid { grid-template-columns: 1fr; }
+  .fig .stack.grid:not([style*="--cols: 2"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .fig .stack.grid:not([style*="--cols: 2"]) li { padding: var(--s2) var(--s3); font-size: 12px; }
+}
+/* tokens: the source text, its counts, then one chip per token. Two neutral shades alternate so neighbours
+   stay distinct without borrowing a tone that means something else in the post. */
+.fig-bd .tok-src { margin: 0; color: var(--text); }
+.fig-bd .tok-n { margin: var(--s2) 0 var(--s3); font-size: 12px; color: var(--muted); }
+.fig-bd .tok-n b { color: var(--text); }
+.toks { display: flex; flex-wrap: wrap; gap: 3px; }
+.tok { white-space: pre; padding: 0 1px; line-height: 26px; color: var(--text); border: 1px solid var(--pane-border); border-radius: 3px; background: color-mix(in srgb, var(--muted) 8%, var(--bg)); }
+.tok:nth-child(even) { background: color-mix(in srgb, var(--muted) 26%, var(--bg)); }
+.st-tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.st-note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* svg: hand-drawn at 1 unit = 1px on an 8px grid; classes mirror the HTML figures */
+.fig-bd > svg { display: block; max-width: 100%; height: auto; }
+.fig-bd > svg text { font-family: var(--mono); font-size: 14px; fill: var(--text); }
+.fig-bd > svg .t-b { font-weight: 700; }
+.fig-bd > svg .t-s { font-size: 12px; fill: var(--muted); }
+.fig-bd > svg .t-k { font-size: 11px; letter-spacing: .06em; fill: var(--muted); }
+.fig-bd > svg .n { fill: color-mix(in srgb, var(--tone, var(--muted)) 14%, var(--bg)); stroke: var(--tone, var(--muted)); }
+.fig-bd > svg .zone { fill: none; stroke: var(--tone, var(--muted)); stroke-dasharray: 6 4; }
+.fig-bd > svg .ln { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.fig-bd > svg .ln-dash { stroke-dasharray: 4 3; }
+.fig-bd > svg .ah { fill: var(--muted); }
 
 /* image viewer */
 html:has(.lb[open]) { overflow: hidden; }

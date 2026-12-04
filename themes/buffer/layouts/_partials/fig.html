@@ -1,0 +1,9 @@
+{{- /* The one frame every diagram shortcode uses, styled like a code pane so figures read as one set.
+       partial "fig.html" (dict "kind" "ctx" "title" "context window" "caption" "..." "body" $html) */ -}}
+<figure class="fig fig-{{ .kind }}">
+<div class="fig-hd"><span>{{ partial "icon.html" "workflow" }}{{ .title }}</span></div>
+<div class="fig-bd">{{ .body }}</div>
+{{- with .caption }}
+<figcaption>{{ . | markdownify }}</figcaption>
+{{- end }}
+</figure>

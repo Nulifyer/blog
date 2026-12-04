@@ -1,0 +1,25 @@
+{{- /* Boxes joined top to bottom (layers, stages, tiers), one per line:
+         tag | title | note | tone
+       tag: small label above the title (where it runs, when it loads); leave empty to omit.
+       note, tone: optional. Tones as in ctx; default yellow.
+       layout="grid" lays the boxes out as cards, two per row (cols="3" for more), one per row on a narrow
+       figure, with no connectors. Use it for a set of peers, like a list of tools, rather than layers.
+       {{< stack title="layers" caption="..." >}} ... {{< /stack >}} */ -}}
+{{- $items := "" -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- with trim . " " -}}
+    {{- $f := split . "|" -}}
+    {{- $tag := trim (index $f 0) " " -}}
+    {{- $note := cond (ge (len $f) 3) (trim (index $f 2) " ") "" -}}
+    {{- $tone := cond (ge (len $f) 4) (trim (index $f 3) " ") "yellow" -}}
+    {{- $items = printf "%s<li class=\"tone-%s\">%s<strong>%s</strong>%s</li>" $items $tone
+          (cond (ne $tag "") (printf "<span class=\"st-tag\">%s</span>" $tag) "")
+          (trim (index $f 1) " " | markdownify)
+          (cond (ne $note "") (printf "<span class=\"st-note\">%s</span>" ($note | markdownify)) "") -}}
+  {{- end -}}
+{{- end -}}
+{{- $attrs := "class=\"stack\"" -}}
+{{- if eq (.Get "layout") "grid" -}}
+  {{- $attrs = printf "class=\"stack grid\" style=\"--cols: %d\"" (int (.Get "cols" | default 2)) -}}
+{{- end -}}
+{{- partial "fig.html" (dict "kind" "stack" "title" (.Get "title" | default "diagram") "caption" (.Get "caption") "body" (printf "<ol %s>%s</ol>" $attrs $items | safeHTML)) -}}

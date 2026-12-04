@@ -1,0 +1,14 @@
+{{- /* Text split into tokens, as a tokenizer shows it. Separate tokens with "|". Spaces are kept, so a
+       leading space stays part of its token, the way tokenizers count it. Words are runs of letters and
+       digits, so a path like src/billing/invoiceClient.ts counts as four words and an identifier as one.
+       {{< tokens title="one prompt" caption="..." >}}Add| retries| to| fetch|In|voices{{< /tokens >}} */ -}}
+{{- $toks := split (trim .Inner "\n") "|" -}}
+{{- $chips := "" -}}{{- $chars := 0 -}}
+{{- range $toks -}}
+  {{- $chars = add $chars (strings.RuneCount .) -}}
+  {{- $chips = printf "%s<span class=\"tok\">%s</span>" $chips (. | htmlEscape) -}}
+{{- end -}}
+{{- $text := delimit $toks "" -}}
+{{- $body := printf "<p class=\"tok-src\">%s</p><p class=\"tok-n\"><b>%d</b> words · <b>%d</b> tokens · <b>%d</b> characters</p><div class=\"toks\" role=\"img\" aria-label=\"%s\">%s</div>"
+      ($text | htmlEscape) (len (findRE `[\p{L}\p{N}]+` $text)) (len $toks) $chars (printf "%d tokens: %s" (len $toks) (delimit $toks " | ") | htmlEscape) $chips -}}
+{{- partial "fig.html" (dict "kind" "tokens" "title" (.Get "title" | default "tokens") "caption" (.Get "caption") "body" ($body | safeHTML)) -}}

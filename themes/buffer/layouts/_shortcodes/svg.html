@@ -1,0 +1,10 @@
+{{- /* A hand-drawn SVG from the page bundle, inlined so its classes follow the theme in light and dark.
+       {{< svg src="diagram.svg" title="agent loop" caption="..." >}}
+       Drawing rules (see the theme README): 1 unit = 1 CSS px (set width= to the viewBox width),
+       8px grid, nodes are <rect class="n tone-*">, lines <path class="ln">, text classes t-b/t-s/t-k. */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- partial "fig.html" (dict "kind" "svg" "title" ($.Get "title" | default (path.BaseName $src)) "caption" ($.Get "caption") "body" (.Content | safeHTML)) -}}
+{{- else -}}
+  {{- errorf "svg shortcode: %q is not in the bundle of %s" $src .Page.File.Path -}}
+{{- end -}}

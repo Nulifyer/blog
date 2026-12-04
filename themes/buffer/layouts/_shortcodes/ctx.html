@@ -1,0 +1,32 @@
+{{- /* Proportional bars (context windows, budgets, anything filling up), one row per line:
+         Label | text:weight[:tone]; text:weight[:tone]; ...
+       Weights share one scale across all rows (the largest row total), so equal weights line up exactly.
+       Tones: aqua, blue, green, purple, yellow, red, muted (default), and free (an empty dashed slot).
+       {{< ctx title="context window" caption="..." >}} ... {{< /ctx >}} */ -}}
+{{- $rows := slice -}}
+{{- $cols := 0 -}}
+{{- range split (trim .Inner "\n ") "\n" -}}
+  {{- with trim . " " -}}
+    {{- $parts := split . "|" -}}
+    {{- $segs := slice -}}{{- $sum := 0 -}}
+    {{- range split (index $parts 1) ";" -}}
+      {{- $f := split (trim . " ") ":" -}}
+      {{- $w := int (index $f 1) -}}
+      {{- $segs = $segs | append (dict "text" (index $f 0) "w" $w "tone" (cond (ge (len $f) 3) (index $f 2) "muted")) -}}
+      {{- $sum = add $sum $w -}}
+    {{- end -}}
+    {{- $rows = $rows | append (dict "label" (trim (index $parts 0) " ") "segs" $segs) -}}
+    {{- if gt $sum $cols }}{{ $cols = $sum }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $body := "" -}}
+{{- range $rows -}}
+  {{- $bar := "" -}}{{- $leg := "" -}}
+  {{- range .segs -}}
+    {{- $bar = printf "%s<span class=\"seg tone-%s\" style=\"grid-column:span %d\" title=\"%s\">%s</span>" $bar .tone .w (.text | htmlEscape) (.text | htmlEscape) -}}
+    {{- $leg = printf "%s<span class=\"tone-%s\">%s</span>" $leg .tone (.text | htmlEscape) -}}
+  {{- end -}}
+  {{- /* The legend repeats the segment labels in bar order; CSS shows it only when the figure is too narrow for labels inside the bar. */ -}}
+  {{- $body = printf "%s<span class=\"ctx-k\">%s</span><div class=\"ctx-bar\" style=\"--cols:%d\">%s</div><div class=\"ctx-leg\" aria-hidden=\"true\">%s</div>" $body (.label | htmlEscape) $cols $bar $leg -}}
+{{- end -}}
+{{- partial "fig.html" (dict "kind" "ctx" "title" (.Get "title" | default "context window") "caption" (.Get "caption") "body" (printf "<div class=\"ctx\">%s</div>" $body | safeHTML)) -}}

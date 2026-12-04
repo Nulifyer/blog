@@ -51,6 +51,67 @@ Markdown extras:
 - Code blocks become editor panes with a copy button; multi-line blocks get line numbers.
   Name the tab with a title: ```` ```go {title="main.go"} ````
 - Headings get a `#` link on hover.
+- Point lists: write an item as a bold lead, a blank line, then the detail indented under it. The lead
+  reads as the item and the detail shows smaller and muted beneath it.
+
+  ```md
+  1. **New task, new chat.**
+
+     Old history costs you on every turn.
+  ```
+
+## Diagrams
+
+Every diagram goes through one of four shortcodes. All four render inside the same frame
+(`_partials/fig.html`): a pane like a code block, with a title tab, the figure, and an optional caption bar.
+Don't hand-write figure HTML in a post; extend a shortcode instead, so every post's figures match.
+
+```md
+{{</* stack title="three layers" caption="Optional caption." */>}}
+your machine | Harness | The program you open. | aqua
+cloud | Model API | Runs the model. | purple
+{{</* /stack */>}}
+
+{{</* ctx title="context window" */>}}
+Start     | setup:3; free:7:free
+Long chat | setup:3; history:7:blue
+{{</* /ctx */>}}
+
+{{</* svg src="agent-loop.svg" title="agent loop" caption="..." */>}}
+
+{{</* tokens title="one prompt" */>}}Add| retries| to| fetch|In|voices{{</* /tokens */>}}
+```
+
+- **stack**: boxes joined top to bottom (layers, stages, tiers). Line: `tag | title | note | tone`. Add
+  `layout="grid"` for a set of peers, like a list of tools: cards two per row (`cols="3"` for more), with
+  no connectors. Below 480px a two-column grid drops to one column and a wider one to two smaller
+  columns. Leave the tag empty when the tone already groups the cards.
+- **ctx**: proportional bars. Line: `Label | text:weight[:tone]; ...`. Every row shares one scale (the
+  largest row total), so equal weights line up exactly. Labels sit inside the segments; when the figure
+  is narrower than 480px they move to a legend under each bar.
+- **svg**: a hand-drawn SVG from the page bundle, inlined so it follows the theme. Only for diagrams the
+  other shortcodes can't express (loops, branches).
+- **tokens**: text split into tokens, with word, token and character counts. Words are runs of letters
+  and digits, so a path splits at its slashes and dots, but a camelCase identifier counts as one. Separate tokens with `|` and keep
+  their spaces, since a leading space belongs to its token. Copy the split from a real tokenizer rather
+  than guessing. The chips use two neutral shades, not tones.
+
+Shared rules, so figures stay consistent and aligned:
+
+- **Tones** are `aqua`, `blue`, `green`, `purple`, `yellow`, `red`, `muted`, plus `free` (an empty
+  dashed slot) in `ctx`. Within a post, a tone means one thing (for example aqua = your machine) in every
+  figure, and the prose says what the colours mean.
+- **Text** is mono at three sizes: 14px text, 12px small/muted, 11px uppercase labels.
+- **Alignment**: figures span the prose column, and their content starts on the frame's 16px inner
+  edge. Nothing is centred. Connectors in `stack` sit on the text column.
+- **SVG drawing**: set `width`/`height` to the viewBox size so 1 unit = 1 CSS px (text then matches
+  the HTML figures), put every coordinate on an 8px grid, and wrap the drawing in
+  `<g transform="translate(.5 .5)">` so 1px strokes stay crisp. Use only the theme classes: nodes
+  `<rect class="n tone-*">` (no tone = neutral), areas `<rect class="zone tone-*">`, lines
+  `<path class="ln">` (add `ln-dash` for dashed), arrowheads `<path class="ah">` in a marker, and text
+  classes `t-b` (bold), `t-s` (small), `t-k` (label). Keep it at most 448px wide so it fits a phone
+  without much scaling, and give it a `<title>` and `<desc>`.
+- **Check** each figure at desktop width and at about 390px, in light and dark, before publishing.
 
 ## Projects
 
