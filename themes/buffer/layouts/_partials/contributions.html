@@ -52,7 +52,7 @@
   {{- $prev = $m -}}
 {{- end -}}
 <section class="pane" aria-labelledby="h-contrib">
-<div class="pane-hd"><h2 id="h-contrib">{{ lang.FormatNumber 0 $total }} {{ cond (eq $total 1) "contribution" "contributions" }} in the last year</h2><a href="https://github.com/{{ $user }}">github{{ partial "icon.html" "external" }}</a></div>
+<div class="pane-hd"><h2 id="h-contrib">{{ lang.FormatNumber 0 $total }} {{ cond (eq $total 1) "contribution" "contributions" }} in the last year</h2><a href="https://github.com/{{ $user }}" target="_blank" rel="noopener">github{{ partial "icon.html" "external" }}</a></div>
 <div class="cal"><div class="cal-scroll" tabindex="0" role="group" aria-labelledby="h-contrib">
 <div class="cal-grid" style="--weeks:{{ $weeks }}">
 <div class="cal-months" aria-hidden="true">{{ range $labels }}<span style="grid-column:{{ add .i 1 }}/span 4">{{ .m }}</span>{{ end }}</div>

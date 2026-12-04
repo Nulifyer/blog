@@ -10,5 +10,6 @@
     {{- $dest = printf "%s/blob/%s/%s" .Page.Params.repo_url .Page.Params.default_branch $path -}}
   {{- end -}}
 {{- end -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- $ext := partial "is-external.html" $dest -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $ext }}<span class="vh"> (opens in a new tab)</span>{{ end }}</a>
 {{- /**/ -}}

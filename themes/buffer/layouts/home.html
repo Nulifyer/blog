@@ -9,7 +9,7 @@
 {{- end }}
 <div><h1 id="h-name">{{ site.Title }}</h1>{{ with site.Params.intro }}<p>{{ . }}</p>{{ end }}
 <ul class="meta">
-{{- range site.Params.social }}<li><a href="{{ .url }}">{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .label | default .name }}</a></li>{{ end }}
+{{- range site.Params.social }}<li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank" rel="noopener"{{ end }}>{{ with .icon }}{{ partial "icon.html" . }}{{ end }}{{ .label | default .name }}</a></li>{{ end }}
 {{- with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}rss</a></li>{{ end }}
 </ul></div>
 </section>

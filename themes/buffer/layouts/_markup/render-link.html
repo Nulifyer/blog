@@ -1,0 +1,4 @@
+{{- /* Markdown links. Off-site links open in a new tab (see _partials/is-external.html). */ -}}
+{{- $ext := partial "is-external.html" .Destination -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $ext }}<span class="vh"> (opens in a new tab)</span>{{ end }}</a>
+{{- /**/ -}}

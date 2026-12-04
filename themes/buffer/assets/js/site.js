@@ -208,6 +208,8 @@ function imageURL(href) {
 
 for (const prose of document.querySelectorAll(".prose")) {
   for (const a of prose.querySelectorAll("a[href]")) {
+    // Off-site links open in a new tab. Markdown links get this at build time; this covers raw HTML (README badges).
+    if (/^https?:$/.test(a.protocol) && a.host !== location.host && !a.target) { a.target = "_blank"; a.rel = "noopener"; }
     const img = a.querySelector("img");
     let full = imageURL(a.href);
     if (img && (a.href === img.dataset.orig || a.href === img.src)) full ??= a.href;
