@@ -9,11 +9,11 @@
 <meta name="robots" content="{{ if or (eq .Kind "404") .Params.noindex }}noindex{{ else }}index, follow{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2e5bc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#e8e7e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2827" media="(prefers-color-scheme: dark)">
 
 {{- /* Fonts used above the fold */}}
-{{- range slice "hack-400" "fira-sans-400" }}
+{{- range slice "jetbrains-mono-400" "jetbrains-mono-700" }}
 <link rel="preload" href="{{ (resources.Get (printf "fonts/%s.woff2" .) | fingerprint).RelPermalink }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
 

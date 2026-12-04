@@ -8,7 +8,7 @@ const effectiveTheme = () => root.dataset.theme || (darkQuery.matches ? "dark" :
 
 function syncTheme() {
   const dark = effectiveTheme() === "dark";
-  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#2a2827" : "#f2e5bc";
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#2a2827" : "#e8e7e6";
   for (const b of document.querySelectorAll(".theme-toggle")) {
     const label = dark ? "Switch to light theme" : "Switch to dark theme";
     b.setAttribute("aria-label", label);

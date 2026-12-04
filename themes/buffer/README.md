@@ -3,7 +3,7 @@
 An editor-inspired Hugo theme in the Nulifyer Gruvbox palette (light and dark), built for this site:
 a profile home page with a GitHub contribution graph, posts, and GitHub projects.
 
-No external requests: fonts (Hack, Fira Sans) are self-hosted and fingerprinted, icons are an inline
+No external requests: one font (JetBrains Mono) is self-hosted and fingerprinted, icons are an inline
 Lucide sprite, and there is one stylesheet and one deferred script. Text colour pairs meet WCAG AA.
 
 ## Site configuration
@@ -62,6 +62,7 @@ Markdown extras:
 
 ## Licences
 
-Fonts: Hack (MIT/Bitstream Vera), Fira Sans (SIL OFL 1.1); licence files are in `assets/fonts/`.
+Font: JetBrains Mono NL 2.304 (SIL OFL 1.1); the licence is in `assets/fonts/`. The woff2 files are subset to
+Latin plus common punctuation, arrows and box drawing; the TTFs are used only at build time for link-preview cards.
 Icons: Lucide (ISC). Language logos: Simple Icons (CC0 1.0), C# and PowerShell from Devicon (MIT);
 the brands themselves belong to their owners.
