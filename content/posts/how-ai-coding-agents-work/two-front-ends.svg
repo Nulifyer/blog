@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="449" height="281" viewBox="0 0 449 281" role="img" aria-labelledby="fe-t fe-d">
+<title id="fe-t">One tool, two front ends</title>
+<desc id="fe-d">You use the tool through its TUI. The agent reads a skill that tells it when and how to use the CLI, then runs the CLI. The TUI and the CLI both call the same shared logic.</desc>
+<defs>
+<marker id="fe-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<!-- 8px grid; the half-pixel shift keeps 1px strokes crisp at 1:1 -->
+<g transform="translate(.5 .5)">
+
+<text class="t-k" x="0" y="12">FOR YOU</text>
+<rect class="n tone-aqua" x="0" y="24" width="216" height="64" rx="4"/>
+<text class="t-b" x="108" y="51" text-anchor="middle">TUI</text>
+<text class="t-s" x="108" y="71" text-anchor="middle">browse, compare, pick</text>
+
+<text class="t-k" x="232" y="12">FOR THE AGENT</text>
+<rect class="n tone-aqua" x="232" y="24" width="216" height="64" rx="4"/>
+<text class="t-b" x="340" y="51" text-anchor="middle">skill</text>
+<text class="t-s" x="340" y="71" text-anchor="middle">when and how to use the CLI</text>
+
+<rect class="n tone-aqua" x="232" y="120" width="216" height="64" rx="4"/>
+<text class="t-b" x="340" y="147" text-anchor="middle">CLI</text>
+<text class="t-s" x="340" y="167" text-anchor="middle">flags in, JSON out</text>
+
+<rect class="n tone-aqua" x="0" y="216" width="448" height="64" rx="4"/>
+<text class="t-b" x="224" y="243" text-anchor="middle">shared logic</text>
+<text class="t-s" x="224" y="263" text-anchor="middle">one codebase, two front ends</text>
+
+<path class="ln" d="M340 88 V119" marker-end="url(#fe-ah)"/>
+<path class="ln" d="M108 88 V215" marker-end="url(#fe-ah)"/>
+<path class="ln" d="M340 184 V215" marker-end="url(#fe-ah)"/>
+</g>
+</svg>

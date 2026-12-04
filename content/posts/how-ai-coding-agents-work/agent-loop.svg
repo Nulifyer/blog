@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="449" height="497" viewBox="0 0 449 497" role="img" aria-labelledby="loop-t loop-d">
+<title id="loop-t">The agent loop</title>
+<desc id="loop-d">The harness, on your machine or in a cloud session, sends a request to the model at the model vendor. The model returns an answer, which ends the loop, or a tool request. The harness approves and runs the tool (files, terminal, local MCP servers and scripts on your machine, or a remote MCP server at its vendor), adds the result to the history, and sends the next request.</desc>
+<defs>
+<marker id="loop-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<!-- 8px grid; the half-pixel shift keeps 1px strokes crisp at 1:1 -->
+<g transform="translate(.5 .5)">
+
+<text class="t-k" x="0" y="12">MODEL VENDOR</text>
+<rect class="n tone-purple" x="0" y="24" width="272" height="72" rx="4"/>
+<text class="t-b" x="136" y="53" text-anchor="middle">Model decides</text>
+<text x="136" y="73" text-anchor="middle">answer, or a tool request?</text>
+
+<text class="t-k" x="296" y="12">OTHER VENDORS</text>
+<rect class="n tone-blue" x="296" y="24" width="152" height="72" rx="4"/>
+<text x="372" y="56" text-anchor="middle">Remote MCP</text>
+<text x="372" y="76" text-anchor="middle">servers</text>
+
+<rect class="zone tone-aqua" x="0" y="144" width="448" height="352" rx="4"/>
+<text class="t-k" x="432" y="480" text-anchor="end">HARNESS · YOUR MACHINE OR A CLOUD SESSION</text>
+
+<rect class="n tone-aqua" x="48" y="176" width="160" height="48" rx="4"/>
+<text x="128" y="205" text-anchor="middle">Send request</text>
+
+<rect class="n tone-aqua" x="256" y="176" width="176" height="96" rx="4"/>
+<text class="t-b" x="344" y="201" text-anchor="middle">Approve &amp; run tool</text>
+<text class="t-s" x="344" y="225" text-anchor="middle">files · terminal</text>
+<text class="t-s" x="344" y="241" text-anchor="middle">local MCP</text>
+<text class="t-s" x="344" y="257" text-anchor="middle">scripts</text>
+
+<rect class="n tone-aqua" x="256" y="304" width="176" height="48" rx="4"/>
+<text x="344" y="333" text-anchor="middle">Add to history</text>
+
+<rect class="n" x="48" y="408" width="160" height="48" rx="4"/>
+<text class="t-b" x="128" y="437" text-anchor="middle">Answer</text>
+
+<path class="ln" d="M128 176 V97" marker-end="url(#loop-ah)"/>
+<text class="t-s" x="136" y="128">request</text>
+
+<path class="ln" d="M264 96 V175" marker-end="url(#loop-ah)"/>
+<text class="t-s" x="272" y="136">tool request</text>
+
+<path class="ln ln-dash" d="M408 175 V97" marker-start="url(#loop-ah)" marker-end="url(#loop-ah)"/>
+<text class="t-s" x="400" y="120" text-anchor="end">remote call</text>
+
+<path class="ln" d="M344 272 V303" marker-end="url(#loop-ah)"/>
+
+<path class="ln" d="M256 328 H128 V225" marker-end="url(#loop-ah)"/>
+<text class="t-s" x="136" y="288">loop again</text>
+
+<path class="ln" d="M24 96 V432 H47" marker-end="url(#loop-ah)"/>
+<text class="t-s" x="32" y="392">answer</text>
+</g>
+</svg>
