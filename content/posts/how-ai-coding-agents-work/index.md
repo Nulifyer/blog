@@ -1,6 +1,7 @@
 ---
 title: "How AI coding agents work"
 date: 2026-12-03
+lastmod: 2026-12-18
 draft: false
 description: "How an AI coding agent turns your prompt into tool calls, where each part runs, what it costs, and how I build tools for agents."
 ---
@@ -280,7 +281,8 @@ if needed | scripts · templates · reference files | The agent reads or runs th
 {{< /stack >}}
 
 So you can install many skills and pay almost nothing until one is used. The description does the
-routing, so say what the skill does and when to use it.
+routing, so say what the skill does and when to use it. I test mine by giving real agents sample
+requests and checking which skill each one loads.
 
 Skills can live in the repo for the team or in your home folder for you, and the format works across
 harnesses. A release process, database migrations and a PR review checklist are good candidates.
@@ -318,18 +320,22 @@ Code extension for browsing history and managing branches, worktrees and rebases
 ### My skills, by purpose
 
 I keep my skills in one git repo, [`~/.agents`](https://github.com/Nulifyer/.agents), so every machine
-has the same set. The harnesses I use read skills from it.
+has the same set. Most of my harnesses read skills from it directly, and a symlink covers the rest.
 
 | Purpose | Skills | What they cover |
 |---|---|---|
-| Build | `codebase-design`, `dotnet`, `frontend-design`, `shape` | where behavior belongs, C# and .NET design, UI layout and states, structure without contents |
-| Plan & track | `project-inception`, `project-continuity`, `work-ledger` | goals, scope and done, plus state on disk across sessions and agents |
-| Ship & clean up | `git-delivery`, `stale-code-cleanup` | commits, history and PRs, plus retiring superseded code |
-| Write & report | `clear-technical-writing`, `unslop`, `evidence-discipline` | readable writing with no filler, and claims backed by evidence |
-| Agents | `subagent-handoff`, `worker-supervision`, `skill-authoring` | delegating and reviewing work, and writing new skills |
+| Build | `codebase-design`, `dotnet`, `frontend-design`, `zig`, `powershell` | where behavior belongs, C# and .NET design, UI layout and states, Zig systems code, PowerShell that parses |
+| Read & inspect | `repo-map`, `code-symbol-search`, `schema-peek`, `binary-peek`, `to-markdown`, `sql-schema-explorer`, `youtube-transcript` | a new repo's layout, declarations, data structure without values, binary headers, documents and recordings as text, a schema as a searchable page, video captions |
+| Investigate | `oracle-lab`, `reverse-engineering` | undocumented behavior through repeatable experiments, and source rebuilt from compiled code |
+| Plan & track | `project-inception`, `project-continuity` | goals, scope and done, plus records, task ledgers and pinned versions across sessions and agents |
+| Ship & clean up | `git`, `stale-code-cleanup` | commits, history and PRs, plus retiring superseded code |
+| Write & report | `clear-technical-writing`, `unslop`, `evidence-discipline`, `repo-docs`, `caveman` | readable writing with no filler, claims backed by evidence, where repo docs go, a terse style on request |
+| Agents | `subagent-handoff`, `worker-supervision`, `skill-authoring`, `workflow-miner` | delegating and reviewing work, writing new skills, and finding new ones in finished work |
 | My tools | `guget`, `sqlgo` | teaching the agent to drive my CLIs |
 
-Most of these are about how I want work done, not about a tool. The last row is the exception.
+Most rows are about how I want work done. The read and inspect skills also ship scripts that print a
+compact summary, so the agent doesn't read whole files. For example, `schema-peek` lists a data file's
+fields and types without printing any values.
 
 ### Build tools agents can drive
 
@@ -341,16 +347,18 @@ agent uses the CLI. The skill tells the agent the CLI exists and how to call it.
 
 {{< svg src="two-front-ends.svg" title="one tool, two front ends" caption="The TUI and the CLI share the same logic. The skill points the agent at the CLI." >}}
 
-[guget](https://github.com/Nulifyer/guget) is a TUI for managing NuGet packages across .NET projects. I
-added a CLI that reports outdated, vulnerable and deprecated packages as JSON, and previews updates
-before it applies them.
+[guget](https://github.com/Nulifyer/guget) is a TUI for updating every dependency in a repo, across
+NuGet, npm, Go, Cargo, Python and Maven projects. I added a CLI that reports outdated, vulnerable and
+deprecated packages as JSON, and previews updates before it applies them.
 
 ```sh
-guget list --outdated --format json
+guget list --project . --outdated --format json
 ```
 
 [sqlgo](https://github.com/Nulifyer/sqlgo) is a keyboard-driven SQL client for PostgreSQL, MySQL, SQL
-Server and SQLite. Its CLI runs a query on a saved connection and returns JSON, CSV, TSV or Markdown.
+Server, SQLite and more, and it can query CSV and JSON Lines files as tables. Its CLI runs a query and
+returns JSON, CSV, TSV or Markdown. It refuses destructive statements unless you pass
+`--allow-unsafe`, and `--max-rows` caps how much comes back.
 
 ```sh
 sqlgo exec -c dev -q "select count(*) from orders" --format json
@@ -372,7 +380,8 @@ What makes a CLI easy for an agent to drive:
 
 - **Small, scoped commands.**
 
-  One job per command keeps the output short, and short output keeps the context window small.
+  One job per command keeps the output short, and short output keeps the context window small. My
+  skill scripts also cap what they print at a token budget.
 
 - **Clear failures.**
 
