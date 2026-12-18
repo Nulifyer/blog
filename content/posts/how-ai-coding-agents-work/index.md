@@ -329,8 +329,8 @@ has the same set. Most of my harnesses read skills from it directly, and a symli
 | Investigate | `oracle-lab`, `reverse-engineering` | undocumented behavior through repeatable experiments, and source rebuilt from compiled code |
 | Plan & track | `project-inception`, `project-continuity` | goals, scope and done, plus records, task ledgers and pinned versions across sessions and agents |
 | Ship & clean up | `git`, `stale-code-cleanup` | commits, history and PRs, plus retiring superseded code |
-| Write & report | `clear-technical-writing`, `unslop`, `evidence-discipline`, `repo-docs`, `caveman` | readable writing with no filler, claims backed by evidence, where repo docs go, a terse style on request |
-| Agents | `subagent-handoff`, `worker-supervision`, `skill-authoring`, `workflow-miner` | delegating and reviewing work, writing new skills, and finding new ones in finished work |
+| Write & report | `clear-technical-writing`, `unslop`, `evidence-discipline`, `repo-docs` | readable writing with no filler, claims backed by evidence, where repo docs go |
+| Agents | `subagent-handoff`, `worker-supervision`, `skill-authoring`, `workflow-miner` | delegating and reviewing work, writing new skills, finding new ones in finished work, and compressing text only agents read |
 | My tools | `guget`, `sqlgo` | teaching the agent to drive my CLIs |
 
 Most rows are about how I want work done. The read and inspect skills also ship scripts that print a
