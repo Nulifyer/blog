@@ -2,7 +2,7 @@
 <article class="post">
 {{ partial "crumbs.html" . }}
 <div class="post-title-row">{{ partial "project-icon.html" (dict "page" . "size" 48) }}<h1>{{ .Title }}</h1></div>
-{{- with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
 <ul class="meta">
 {{- with .Params.language }}<li>{{ partial "lang.html" $ }}</li>{{ end }}
 <li>{{ partial "stars.html" . }}</li>

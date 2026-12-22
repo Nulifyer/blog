@@ -23,7 +23,7 @@
 {{- range .ByLastmod.Reverse }}
 <tr data-name="{{ .Title }}" data-lang="{{ .Params.language }}" data-stars="{{ .Params.stars | default 0 }}" data-updated="{{ .Lastmod.Format "2006-01-02T15:04:05" }}">
 <td class="n"><div>{{ partial "project-icon.html" (dict "page" . "size" 24) }}<a class="t-link" href="{{ .RelPermalink }}">{{ .Title }}</a></div></td>
-<td class="d">{{ .Params.description }}</td>
+<td class="d">{{ .Description }}</td>
 <td class="l">{{ partial "lang.html" . }}</td>
 <td class="st">{{ partial "icon.html" "star" }}<span class="vh">Stars:</span>{{ .Params.stars | default 0 }}</td>
 <td class="u"><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time></td>
