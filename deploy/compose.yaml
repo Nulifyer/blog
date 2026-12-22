@@ -24,7 +24,7 @@ name: blog
 
 services:
   builder:
-    image: ghcr.io/gohugoio/hugo:v0.170.1
+    image: ghcr.io/gohugoio/hugo:v0.172.4
     restart: unless-stopped
     entrypoint: ["sh", "/etc/blog/build-loop.sh"]
     environment:

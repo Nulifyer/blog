@@ -10,7 +10,7 @@ name: blog-dev
 
 services:
   hugo:
-    image: ghcr.io/gohugoio/hugo:v0.170.1   # keep in step with deploy/compose.yaml
+    image: ghcr.io/gohugoio/hugo:v0.172.4   # keep in step with deploy/compose.yaml
     command:
       - server
       - --source=/src
